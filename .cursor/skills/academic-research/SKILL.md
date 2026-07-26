@@ -72,8 +72,8 @@ description: >-
 
 ### S3 Venue（投递）
 
-默认策略：第一篇冲 **CCF-C**（ICIP / WACV 等），强结果再冲 **IROS / RA-L（B）**。  
-查 `venues.md`；提醒用户核对当年 CFP（截止日期会变）。
+默认策略：第一篇 **稳健冲 CCF-C**，会址优先 **PRCV（中国）/ ICIP（亚洲，如 2027 新加坡）**；WACV 等欧美会作备投。强结果再冲 **IROS / RA-L（B）**。  
+查 `venues.md` 与仓库 `技术路线/`；提醒用户核对当年 CFP（截止日期会变）。
 
 ### S4 Experiment（实验）
 
