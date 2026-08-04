@@ -1,0 +1,37 @@
+{
+  "run_id": "R006",
+  "paired_stats_exact_equal": true,
+  "control_exit_code": 0,
+  "tokenlog_exit_code": 0,
+  "episodes": 5,
+  "model_invocations": 176,
+  "navigation": {
+    "success_rate": 0.6,
+    "mean_spl": 0.5868336269401778
+  },
+  "tokens": {
+    "current_unique": [64],
+    "short_min": 4,
+    "short_max": 256,
+    "long_min": 0,
+    "long_max": 1,
+    "total_mean": 203.72727272727272,
+    "total_p50": 204.0,
+    "total_p95": 321,
+    "total_peak": 321
+  },
+  "latency_ms_after_first_call_per_episode": {
+    "samples": 171,
+    "mean": 206.08084632508587,
+    "p50": 205.53995110094547,
+    "p95": 234.71153900027275,
+    "max": 294.1012531518936
+  },
+  "resources": {
+    "peak_gpu_memory_mib": 18143,
+    "peak_gpu_utilization_percent": 93,
+    "peak_power_w": 242.38,
+    "control_wall_time": "2:16.15",
+    "tokenlog_wall_time": "2:14.67"
+  }
+}

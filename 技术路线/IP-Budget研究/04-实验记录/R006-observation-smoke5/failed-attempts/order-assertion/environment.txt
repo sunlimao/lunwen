@@ -1,0 +1,8 @@
+Tue Aug  4 10:11:12 CST 2026
+gpufree-container
+NVIDIA GeForce RTX 4090, 580.126.09, 24564 MiB
+Python 3.8.20
+ce2f804a43fb23f1d52431ec24be1acf74c3f4f4
+79ef5ea3fea14c205342d1ab070563d84c7a966a
+a3184726a4449b42ce685e5b29db5700abd59decfde46e21e6326b4688cf7d85  /root/gpufree-data/uninavid-workspace/configs/R006/uninavid_r2r_observation_smoke5.yaml
+2a9e791b62c0e47bd1c6f5358ebdf4163680f4c6a5f4edd32edfb23d855a35a7  /root/gpufree-data/uninavid-workspace/scripts/run_r006_observation.py

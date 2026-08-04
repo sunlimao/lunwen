@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VLN 综述全文汇报 · 2026-08-10</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1220;color:#e8eef7;font-family:"PingFang SC","Microsoft YaHei",sans-serif;}
+#deck{height:100%;display:flex;align-items:center;justify-content:center;}
+.slide{display:none;width:min(1100px,92vw);min-height:70vh;background:#f7f9fc;color:#122033;padding:48px 56px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:auto;}
+.slide.active{display:block;}
+h1{font-size:2rem;color:#0f2c4c;margin:0 0 16px;}
+h2{font-size:1.6rem;color:#0f2c4c;margin:0 0 14px;}
+h3{font-size:1.25rem;color:#0f2c4c;}
+p,li{font-size:1.15rem;line-height:1.55;}
+ul{padding-left:1.2em;}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:1rem;}
+th,td{border:1px solid #c5d0de;padding:8px 10px;text-align:left;}
+th{background:#e8eef7;}
+pre{background:#eef2f7;padding:12px;border-radius:8px;white-space:pre-wrap;}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:rgba(0,0,0,.55);color:#fff;display:flex;justify-content:space-between;font-size:14px;}
+kbd{background:#333;padding:2px 6px;border-radius:4px;}
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide" id="s0"><br/>
+<h1>面向 Foundation Model 时代的视觉-语言导航</h1>
+<br/>
+<h2>LAW 框架下的进展、定位与研究切口</h2>
+<br/>
+<p><strong>华东师范大学 · 软件工程（非全日制）· VLN</strong>  </p>
+<p>2026-08-10 · 组会全文汇报（约 20–30 min）  </p>
+<p>主文献：Zhang et al., TMLR 2024（LAW）</p></section><section class="slide" id="s1"><h2>汇报目标与材料</h2>
+<br/>
+<p><strong>今天要交付</strong></p>
+<ul><li>领域坐标系（LAW + 四代路线）</li>
+<li>已读三篇站位（Uni-NaVid / NoMaD / FLM）</li>
+<li>2025–26 前沿补丁</li>
+<li><strong>个人主推切口：IP-Budget</strong>（征求确认）</li>
+<br/>
+<p><strong>材料</strong></p>
+<li>综述定稿：`学习笔记/VLN综述.md`（v1.0）</li>
+<li>LAW 阅读表 · 技术路线 IP-Budget</li>
+<br/>
+<p><strong>不是</strong>：穷尽文献；不是实验数字汇报</p></section><section class="slide" id="s2"><h2>目录（问题优先）</h2>
+<br/>
+<p>1. VLN 是什么、怎么评（任务 · DE/CE · 指标）</p>
+<p>2. LAW：World / Human / Agent</p>
+<p>3. 方法谱系：四代路线 + 已读三篇</p>
+<p>4. 2025–26 前沿：效率 · 进度 · 记忆</p>
+<p>5. 开放问题与个人约束</p>
+<p>6. <strong>研究方向：IP-Budget</strong></p>
+<p>7. 时间线与请教</p></section><section class="slide" id="s3"><h2>VLN：一句话</h2>
+<br/>
+<p><strong>听懂自然语言 × 看见环境 × 走到目标</strong></p>
+<br/>
+<ul><li>输入：指令（可多轮）+ 第一人称视觉  </li>
+<li>输出：轨迹（离散视点 <strong>或</strong> 连续低层控制）  </li>
+<li>成功：终点落入目标约 <strong>3 m</strong>  </li>
+<li>意义：具身智能中「语言绑定空间与动作」的核心任务</li></section><section class="slide" id="s4"><h2>离散 vs 连续（主战场）</h2>
+<br/>
+<table>
+<tr><th></th><th><strong>VLN-DE</strong>（如 R2R）</th><th><strong>VLN-CE</strong>（如 R2R-CE）</th></tr>
+<tr><td>移动</td><td>图上 teleport</td><td>Habitat 连续运动</td></tr>
+<tr><td>动作</td><td>选下一视点</td><td>前进 / 转向</td></tr>
+<tr><td>真机差距</td><td>大</td><td>更近</td></tr>
+<tr><td>桥接</td><td>—</td><td>waypoint 预测</td></tr>
+</table>
+<br/>
+<p><strong>个人主战场：VLN-CE（仿真可闭环）</strong></p></section><section class="slide" id="s5"><h2>怎么评：SR 与 SPL</h2>
+<br/>
+<ul><li><strong>SR</strong>：是否成功到达  </li>
+<li><strong>SPL</strong>：成功且惩罚绕路（<strong>更严</strong>）  </li>
+<li>另有 NE、nDTW 等  </li>
+<br/>
+<p><strong>效率类工作还必须报</strong>：峰值 tokens / 延迟 / FPS  </p>
+<br/>
+<p>→ 开题实验默认：<strong>SR + SPL + 效率列</strong></p></section><section class="slide" id="s6"><h2>Benchmark：四轴速记，不背名单</h2>
+<br/>
+<table>
+<tr><th>数据集</th><th>记住什么</th></tr>
+<tr><td><strong>R2R</strong></td><td>室内离散祖师；最短路径偏差</td></tr>
+<tr><td><strong>RxR</strong></td><td>多语言、更长、更考记忆</td></tr>
+<tr><td><strong>VLN-CE</strong></td><td>连续；更近机器人</td></tr>
+<tr><td>REVERIE</td><td>到达 + 指物体</td></tr>
+<tr><td>CVDN/TEACh</td><td>对话式</td></tr>
+</table></section><section class="slide" id="s7"><h2>LAW 总图：World · Human · Agent</h2>
+<br/>
+<pre>
+指令 ──► [Human] ─┐
+                  ├──► [Agent] ──► 动作
+观测 ──► [World] ─┘
+</pre>
+<br/>
+<table>
+<tr><th>模型</th><th>核心问题</th></tr>
+<tr><td><strong>World</strong></td><td>记什么、如何泛化场景</td></tr>
+<tr><td><strong>Human</strong></td><td>消歧、词如何对上物体</td></tr>
+<tr><td><strong>Agent</strong></td><td>接地、规划、执行</td></tr>
+</table>
+<br/>
+<p>FM 角色：数据 / 表征 / 决策 / 任务学习</p></section><section class="slide" id="s8"><h2>World：记忆必须有</h2>
+<br/>
+<p>VLN ≠ VQA：没有历史 → 绕圈、重复探索</p>
+<br/>
+<p><strong>记忆演进（汇报版）</strong></p>
+<p>1. LSTM 隐式  </p>
+<p>2. 序列历史（<strong>HAMT</strong>）  </p>
+<p>3. 图/地图（<strong>DUET</strong> / BEV）  </p>
+<p>4. 语言化地图（服务 LLM）</p>
+<br/>
+<p><strong>金句</strong>：域内预训练的多模态 Transformer，往往优于直接搬通用 VLM</p></section><section class="slide" id="s9"><h2>Human：消歧两条路</h2>
+<br/>
+<p><strong>歧义来源</strong>：看不见地标、多门相似、「左」相对谁</p>
+<br/>
+<table>
+<tr><th>路线</th><th>做法</th><th>锚点</th></tr>
+<tr><td>A 自己消化</td><td>感知改写子指令</td><td>VLN-Trans</td></tr>
+<tr><td>B 开口问</td><td>When / What / Oracle</td><td>VLN-Copilot</td></tr>
+</table>
+<br/>
+<p><strong>难的是视觉接地，不是文风迁移</strong></p></section><section class="slide" id="s10"><h2>Agent：LLM 是向导，不是司机</h2>
+<br/>
+<ul><li>规划：图规划（DUET/ETPNav）∥ LLM 拆子目标  </li>
+<li><strong>LAW 定调</strong>：动作空间有界 → LLM <strong>辅助拆解</strong>，最终决策靠感知与控制 / VLA  </li>
+<li>风险：caption 丢细节；幻觉（计划里出现不存在的沙发）</li></section><section class="slide" id="s11"><h2>四代方法谱系（简化）</h2>
+<br/>
+<table>
+<tr><th>第1代</th><th>第2代</th><th>第3代</th><th>第4代</th></tr>
+<tr><td>LSTM Seq2Seq</td><td>图/拓扑 Transformer</td><td><strong>Streaming VLA</strong></td><td>MLLM 零样本/微调</td></tr>
+<tr><td>R2R 基线</td><td>HAMT, DUET</td><td><strong>Uni-NaVid</strong></td><td>NavGPT, Open-Nav…</td></tr>
+</table>
+<br/>
+<p>LAW 横切问题 · 四代纵切方法 —— <strong>一起用</strong></p></section><section class="slide" id="s12"><h2>已读钉地图（三篇）</h2>
+<br/>
+<table>
+<tr><th></th><th>Uni-NaVid</th><th>NoMaD</th><th>FLM</th></tr>
+<tr><td>类型</td><td>RSS 2025 方法</td><td>CoRL 2023 方法</td><td>CSUR 2026 综述</td></tr>
+<tr><td>任务</td><td>四类导航统一</td><td>探索+目标</td><td>LLM 全栈导航</td></tr>
+<tr><td>语言</td><td>强</td><td>弱</td><td>强</td></tr>
+<tr><td>LAW</td><td>Agent·VLM</td><td>控制支线</td><td>宽地图</td></tr>
+<tr><td>对我</td><td>CE 基线+记忆压缩</td><td>探索思想</td><td>边界与开场</td></tr>
+</table>
+<br/>
+<p><strong>口播</strong>：FLM 宽、LAW 深、Uni-NaVid 锚 Agent、NoMaD 锚连续控制</p></section><section class="slide" id="s13"><h2>Uni-NaVid：一个可迁移点</h2>
+<br/>
+<ul><li>连续环境 · RGB 视频 + 语言 · 端到端 VLA  </li>
+<li><strong>Online Visual Token Merging</strong>（Current / Short / Long）  </li>
+<li>部署向在线推理  </li>
+<br/>
+<p><strong>不做</strong>：全量 3.6M、四任务统一、全面 SOTA  </p>
+<p><strong>可做</strong>：改 <strong>如何分配记忆预算</strong></p></section><section class="slide" id="s14"><h2>前沿①：流式与记忆效率</h2>
+<br/>
+<ul><li>StreamVLN / Efficient-VLN：快慢流、训练/推理预算  </li>
+<li><strong>DART-VLN</strong>：测试时记忆衰减 + 防环  </li>
+<li><strong>GA-VLN</strong>：几何/BEV 侧效率  </li>
+<br/>
+<p>→ 效率仍热，但「再做一个固定 Merging」增量弱  </p>
+<p>→ 需要 <strong>新的调度信号</strong></p></section><section class="slide" id="s15"><h2>前沿②：进度 · 反思 · 纠错</h2>
+<br/>
+<ul><li><strong>AwareVLN</strong>：自我进度感知 → <strong>推理 / CoT</strong>  </li>
+<li>ReflectVLN：反思式训练  </li>
+<li>DecoVLN：观测—推理—纠错解耦 + 自适应选帧  </li>
+<br/>
+<p>→ 进度是好信号；我的用法必须不同：<strong>进度 → token 预算</strong></p></section><section class="slide" id="s16"><h2>前沿③：空间记忆与零样本</h2>
+<br/>
+<ul><li><strong>SpaceVLN</strong>：在线空间认知记忆  </li>
+<li>AgenticNav：工具调用式导航  </li>
+<li>EvoNav / Open-Nav：零样本与开源部署  </li>
+<br/>
+<p>→ 可借鉴记忆层次叙事；第一篇不做从零搭大 agent</p></section><section class="slide" id="s17"><h2>开放问题（LAW §6 · 开题相关）</h2>
+<br/>
+<p>1. Benchmark 更真、更动态  </p>
+<p>2. World：2D → 开放词汇 3D  </p>
+<p>3. Human：指令 → 自由对话  </p>
+<p>4. Agent：具身 + 抗幻觉；<strong>LLM 只辅助</strong>  </p>
+<p>5. Deploy：仿真 → 真机 gap  </p>
+<br/>
+<p><strong>三条纪律</strong></p>
+<ul><li>不把「GPT 端到端」当唯一贡献  </li>
+<li>抗幻觉可做成模块  </li>
+<li>仿真主实验 + 真机可选</li></section><section class="slide" id="s18"><h2>我的硬约束</h2>
+<br/>
+<table>
+<tr><th>项</th><th>设定</th></tr>
+<tr><td>时间</td><td>每周 15–20h · 在职</td></tr>
+<tr><td>临港</td><td>月均约 2 次 · 共享无人车</td></tr>
+<tr><td>实验</td><td><strong>主仿真</strong>；真机非硬性（L0→可选 L1）</td></tr>
+<tr><td>不算</td><td>Uni-NaVid 全量重训 / 全面 SOTA</td></tr>
+<tr><td>切割</td><td>相对 HyperDCM：<strong>不做同故事 CL</strong></td></tr>
+</table>
+<br/>
+<p>目标叙事：<strong>1×CCF-C + 1×CCF-B + 毕业论文</strong></p></section><section class="slide" id="s19"><h2>主推：IP-Budget</h2>
+<br/>
+<h3>指令进度感知的自适应视觉历史预算</h3>
+<br/>
+<p><strong>问题</strong>：历史压缩多是固定/几何启发式，<strong>很少用「指令走到哪一段」花预算</strong></p>
+<br/>
+<p><strong>方法（最小核）</strong></p>
+<p>1. 进度估计（分段 + 图文相似 / Oracle 消融）  </p>
+<p>2. 预算表 \(B_{short}, B_{long}, \tau\)  </p>
+<p>3. EnforceBudget 接入 Merging  </p>
+<br/>
+<p><strong>验证</strong>：R2R-CE · SR/SPL + tokens/FPS · 消融 Fixed-Tight / Oracle / Shuffle</p></section><section class="slide" id="s20"><h2>切割三句话（审稿/开题用）</h2>
+<br/>
+<table>
+<tr><th>vs</th><th>我们</th></tr>
+<tr><td><strong>Uni-NaVid</strong></td><td>不改骨干；改 <strong>budget 调度</strong></td></tr>
+<tr><td><strong>AwareVLN</strong></td><td>进度不用于 CoT；用于 <strong>资源分配</strong></td></tr>
+<tr><td><strong>StreamVLN / 几何剪枝</strong></td><td>依据 <strong>instruction progress</strong></td></tr>
+</table>
+<br/>
+<p>详案：`技术路线/IP-Budget-指令进度感知自适应历史预算.md`</p></section><section class="slide" id="s21"><h2>投递与节奏（稳健）</h2>
+<br/>
+<table>
+<tr><th>项</th><th>设定</th></tr>
+<tr><td>第一篇</td><td><strong>CCF-C</strong></td></tr>
+<tr><td>会址优先</td><td><strong>PRCV（国内）</strong> → <strong>ICIP 2027 新加坡</strong></td></tr>
+<tr><td>节奏</td><td>约 <strong>5–7 个月</strong>出可投稿稿（第一次写会文）</td></tr>
+<tr><td>不做</td><td>1–2 月激进快投</td></tr>
+</table>
+<br/>
+<p>往年中稿率量级（须自核链接）：PRCV≈38% · ICIP(2023)≈45% · ACCV≈32%</p></section><section class="slide" id="s22"><h2>时间线</h2>
+<br/>
+<pre>
+7.27 进度（可选） → 8.10 综述全文（本次）
+→ 8 月：开题初稿 + Habitat 尝试
+→ 8.24 开题准备（若双周会）
+→ 9 月中旬：开题 · 锁定方向
+→ 之后：IP-Budget 实验 → 投 C
+</pre></section><section class="slide" id="s23"><h2>请教导师</h2>
+<br/>
+<p>1. 综述结构与 LAW 用法是否认可？  </p>
+<p>2. <strong>是否同意以 IP-Budget 作为开题主线？</strong>  </p>
+<p>3. 第一篇主投 <strong>PRCV / ICIP（新加坡）</strong> 是否合适？  </p>
+<p>4. 8 月公安项目是否启动？VLN 精力如何切？  </p>
+<p>5. Habitat / Uni-NaVid 环境有无组内镜像或联系人？  </p>
+<p>6. 开题时间节点确认？</p></section><section class="slide" id="s24"><br/>
+<h1>谢谢老师！欢迎批评</h1>
+<br/>
+<p>综述：`学习笔记/VLN综述.md`  </p>
+<p>PPT：`学习笔记/VLN综述汇报-8.10.md`（本文件）  </p>
+<p>技术路线：`技术路线/IP-Budget-….md`</p></section>
+</div>
+<div id="bar"><span>←/→ 或空格翻页 · F 全屏</span><span id="n"></span></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+function show(k){i=(k+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('n').textContent=(i+1)+' / '+slides.length;}
+show(0);
+window.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)) show(i+1);
+  if(['ArrowLeft','PageUp'].includes(e.key)) show(i-1);
+  if(e.key==='f'||e.key==='F') document.documentElement.requestFullscreen?.();
+  if(e.key==='Home') show(0);
+  if(e.key==='End') show(slides.length-1);
+});
+</script>
+</body>
+</html>

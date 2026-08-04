@@ -1,0 +1,7 @@
+BASE_TASK_CONFIG_PATH: /root/gpufree-data/uninavid-workspace/configs/R007/vlnce_task_uninavid_r2r_val_seen.yaml
+
+EVAL:
+  IDENTIFICATION: r2r-r007-4090-smoke5
+  SPLIT: val_seen
+  EARLY_STOP_ROTATION: 25
+  EARLY_STOP_STEPS: 400

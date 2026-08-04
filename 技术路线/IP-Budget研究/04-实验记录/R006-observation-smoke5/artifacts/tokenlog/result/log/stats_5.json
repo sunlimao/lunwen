@@ -1,0 +1,10 @@
+{
+    "oracle_success": 1.0,
+    "spl": 0.9341681347008891,
+    "path_length": 11.98361748456955,
+    "success": 1.0,
+    "distance_to_goal": 0.3597799241542816,
+    "id": "5",
+    "executed_steps": 71,
+    "seed": 6005
+}

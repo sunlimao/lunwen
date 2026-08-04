@@ -1,0 +1,7 @@
+Mon Aug  3 23:01:15 CST 2026
+gpufree-container
+NVIDIA L40, 580.126.09, 46068 MiB
+Python 3.8.20
+ce2f804a43fb23f1d52431ec24be1acf74c3f4f4
+778b806dc46091ed6c6eeced5769452f5aed9d6eff49aa276e8383064f593f56  /root/gpufree-data/uninavid-workspace/configs/R004/uninavid_r2r_smoke1.yaml
+180e6d4b249240861b3ea12e2c16179abb96c78aa0791dec6478c78b664b09de  /root/gpufree-data/uninavid-workspace/configs/R004/vlnce_task_uninavid_r2r_val_seen.yaml

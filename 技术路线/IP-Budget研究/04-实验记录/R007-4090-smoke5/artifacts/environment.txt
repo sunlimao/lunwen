@@ -1,0 +1,9 @@
+Tue Aug  4 09:54:20 CST 2026
+gpufree-container
+NVIDIA GeForce RTX 4090, 580.126.09, 24564 MiB
+Python 3.8.20
+ce2f804a43fb23f1d52431ec24be1acf74c3f4f4
+9a49b6316b2b39829c3c44296541f5853ccb7e15ef554fed508408327ddf8844  /root/gpufree-data/uninavid-workspace/configs/R007/uninavid_r2r_4090_smoke5.yaml
+/root/gpufree-data/uninavid-workspace/model_zoo/uninavid-7b-full-224-video-fps-1-grid-2/pytorch_model-00001-of-00002.bin 9976680638
+/root/gpufree-data/uninavid-workspace/model_zoo/uninavid-7b-full-224-video-fps-1-grid-2/pytorch_model-00002-of-00002.bin 5517439390
+/root/gpufree-data/uninavid-workspace/model_zoo/eva_vit_g.pth 2025249237
