@@ -14,18 +14,29 @@
 | R005 | M1 | 5 episode稳定性 | Original Merging | 固定smoke-5 | OOM/显存/指标 | MUST | DONE | exit 0；5份指标+5 GIF；峰值18198 MiB；无OOM |
 | R006 | M1 | 纯观测token日志 | Original + logging only | 固定smoke-5 | Current/Short/Long/Total | MUST | DONE | control/tokenlog指标逐字段一致；176次调用；Total均值203.73、峰值321 |
 | R007 | M1 | 4090可行性判断 | Original Merging | 同smoke-5 | Peak VRAM/稳定性 | OPTIONAL | DONE | exit 0；峰值18143 MiB；5/5产物；4090迁移通过 |
-| R010 | M2 | 固定预算基准 | F64 | calibration-30/50 | SR/SPL/Avg Tokens | MUST | TODO | 原始窗口参考 |
-| R011 | M2 | 固定预算扫描 | F32 | 同episode | SR/SPL/Avg Tokens | MUST | TODO | 中预算 |
-| R012 | M2 | 固定预算扫描 | F16 | 同episode | SR/SPL/Avg Tokens | MUST | TODO | 低预算 |
+| R008 | M2-prep | 固定预算接入验证 | F16 runtime adapter | 固定smoke-5 | Short/Long/Total token、OOM | MUST | DONE | exit 0；5/5；Short 最大16帧，适配器通过 |
+| R010 | M2 | 固定预算基准 | F64 | 固定calibration-30 | SR/SPL/Avg Tokens | MUST | DONE | exit 0；SR 0.600；Avg Total Tokens 208.0 |
+| R011 | M2 | 固定预算扫描 | F32 | 同一calibration-30 | SR/SPL/Avg Tokens | MUST | DONE | exit 0；SR 0.533；Avg Total Tokens 166.8 |
+| R012 | M2 | 固定预算扫描 | F16 | 同一calibration-30 | SR/SPL/Avg Tokens | MUST | DONE | exit 0；SR 0.367；Avg Total Tokens 128.3；Fixed-Tight 候选 |
 | R013 | M2 | 补充固定预算点 | F48 | 同episode | Pareto | OPTIONAL | TODO | 趋势需要时补 |
 | R014 | M2 | 补充固定预算点 | F8 | 同episode | Pareto | OPTIONAL | TODO | 激进压缩点 |
-| R020 | M3 | 时间调度对照 | Normalized-Time | calibration-30/50 | SR/SPL/Avg Tokens | MUST | TODO | 匹配Oracle平均预算±3% |
-| R021 | M3 | 动态性对照 | Random-Dynamic | 同episode | SR/SPL/切换频率 | MUST | TODO | 匹配高预算占比与切换频率 |
-| R022 | M3 | Oracle冒烟 | Reference-Path Oracle | smoke-5 | 标签分布/泄漏检查 | MUST | TODO | 只验证实现 |
+| R020a | M3-prep | 时间调度接入验证 | F16->F64 @ step60 | 固定smoke-5 | 切换、token、OOM | MUST | DONE | exit 0；Avg Total Tokens 168.7，较F32差1.1%；F16/F64均出现 |
+| R020 | M3 | 时间调度对照 | Normalized-Time | calibration-30 | SR/SPL/Avg Tokens | MUST | DONE | exit 0；SR 0.467；Avg Total Tokens 170.6，较F32差2.3% |
+| R021a | M3-prep | 随机切换接入验证 | Random F16->F64 | 固定smoke-5 | 切换、token、OOM | MUST | FAILED | exit 0但实现无效：预算判断固定为step60；保留日志，修复后重跑 |
+| R021b | M3-prep | 修复后随机切换验证 | Random F16->F64 | 固定smoke-5 | 逐步预算差异、token、OOM | MUST | FAILED | 切换生效但Avg Total Tokens 159.9，较F32低4.1%，不满足匹配 |
+| R021c | M3-prep | 成本校准后随机切换验证 | Random F16->F64 | 固定smoke-5 | 逐步预算差异、token、OOM | MUST | DONE | exit 0；Avg Total Tokens 167.3，较F32差0.3%；切换点{35,55,75}生效 |
+| R021d | M3 | 修复后动态性对照 | Random-Dynamic | calibration-30 | SR/SPL/切换频率 | MUST | DONE | exit 0；SR 0.567；Avg Total Tokens 165.0，较F32差-1.1% |
+| R021 | M3 | 动态性对照 | Random-Dynamic | calibration-30 | SR/SPL/切换频率 | MUST | FAILED | exit 0但预算序列与Time逐步相同，不能作为随机对照；修复后重跑 |
+| R022 | M3 | Oracle冒烟 | Distance-only Online-Replan Oracle | smoke-5 | 标签分布/泄漏检查 | MUST | FAILED | exit 0；三态有效但Avg Total Tokens 155.8，较F32低6.6%；归档为成本偏低校准 |
+| R022b | M3 | Oracle成本校准冒烟 | Distance-only Online-Replan Oracle | smoke-5 | 标签分布/泄漏检查 | MUST | DONE | exit 0；Avg Total Tokens 166.1，较F32差-0.4%；规则冻结 |
+| R023 | M3 | Oracle Headroom | Distance-only Online-Replan Oracle | calibration-30 | SR/SPL/Avg Tokens | MUST | DONE | exit 0；SR 0.633、SPL 0.586、Avg Tokens 162.2；校准Go，待R024复核 |
 | R023 | M3 | Oracle Headroom | Online-Replan Oracle | calibration-30/50 | SR/SPL/Avg Tokens | MUST | TODO | 先看趋势 |
-| R024 | M3 | Oracle Kill Test | Online-Replan Oracle | calibration约100 | paired结果/CI | MUST | TODO | Kill Test 1 |
+| R024 | M3 | Oracle Kill Test | Distance-only Online-Replan Oracle | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；与R026同集F32相比SR持平0.560、SPL+2.26pp但95% CI跨0、NE-1.725m；Avg Tokens 174.4，较同集F32高2.39%，成本匹配通过但稳定headroom未证实 |
 | R025 | M3 | 反向证伪 | Reverse-Oracle | 同episode | SR/SPL | OPTIONAL | TODO | 验证高预算位置的重要性 |
-| R030 | M4 | 可部署方法 | A0 + M1 | calibration约100 | SR/SPL/tokens/latency | MUST | TODO | E3通过后启动 |
+| R026 | M3 | 同集固定对照 | Fixed F32 | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；SR 0.560、SPL 0.497、NE 6.330、Avg Tokens 170.36；R024的严格同集成本锚点 |
+| R027 | M3 | 同集动态对照 | Normalized-Time F16->F64@step60 | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；SR 0.480、SPL 0.422、NE 5.820、Avg Tokens 178.96；较同集F32高5.05%，成本不匹配 |
+| R028 | M3 | 同集随机对照 | Random F16->F64@step55+jitter20 | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；SR 0.490、SPL 0.431、NE 5.945、Avg Tokens 180.82；较同集F32高6.14%，成本不匹配 |
+| R030 | M4 | 可部署方法 | A0 + M1 | calibration约100 | SR/SPL/tokens/latency | MUST | BLOCKED | E3同集100未证实Oracle稳定headroom，暂不投入M1；需按E3结论Pivot后重新立项 |
 | R031 | M4 | 语义反事实 | Shuffled Stage | 同episode | SR/SPL | MUST | TODO | 应较M1退化 |
 | R032 | M4 | safety消融 | M1 w/o safety floor | 同episode | SR/SPL/失败类型 | MUST | TODO | 组件必要性 |
 | R033 | M4 | anchor消融 | M1 w/o completed anchors | 同episode | SR/SPL | MUST | TODO | 组件必要性 |
