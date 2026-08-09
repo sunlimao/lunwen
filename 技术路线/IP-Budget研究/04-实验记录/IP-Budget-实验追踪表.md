@@ -36,17 +36,17 @@
 | R026 | M3 | 同集固定对照 | Fixed F32 | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；SR 0.560、SPL 0.497、NE 6.330、Avg Tokens 170.36；R024的严格同集成本锚点 |
 | R027 | M3 | 同集动态对照 | Normalized-Time F16->F64@step60 | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；SR 0.480、SPL 0.422、NE 5.820、Avg Tokens 178.96；较同集F32高5.05%，成本不匹配 |
 | R028 | M3 | 同集随机对照 | Random F16->F64@step55+jitter20 | 固定calibration-100（ID 1..100） | SR/SPL/NE/Avg Tokens | MUST | DONE | exit 0；SR 0.490、SPL 0.431、NE 5.945、Avg Tokens 180.82；较同集F32高6.14%，成本不匹配 |
-| R030 | M4 | 可部署方法 | A0 + M1 | calibration约100 | SR/SPL/tokens/latency | MUST | BLOCKED | E3同集100未证实Oracle稳定headroom，暂不投入M1；需按E3结论Pivot后重新立项 |
-| R031 | M4 | 语义反事实 | Shuffled Stage | 同episode | SR/SPL | MUST | TODO | 应较M1退化 |
-| R032 | M4 | safety消融 | M1 w/o safety floor | 同episode | SR/SPL/失败类型 | MUST | TODO | 组件必要性 |
-| R033 | M4 | anchor消融 | M1 w/o completed anchors | 同episode | SR/SPL | MUST | TODO | 组件必要性 |
-| R034 | M4 | 阶段保持时间 | hold={0,3,5} | calibration子集 | 抖动/延迟/SR | OPTIONAL | TODO | 仅在抖动明显时 |
-| R035 | M4 | A1决策 | 小进度头 | calibration | stage诊断/M1收益 | OPTIONAL | TODO | 仅Oracle有效且A0成瓶颈时 |
-| R040 | M5 | 正式主表 | 全部必需方法 | frozen val-unseen | SR/SPL/tokens/latency | MUST | TODO | 冻结后一次性运行 |
-| R041 | M5 | 统计置信度 | paired bootstrap | R040结果 | 95% CI | MUST | TODO | episode级配对 |
-| R042 | M5 | 失败分析 | Fixed/Oracle/M1 | R040结果 | 失败类别 | MUST | TODO | 转弯/漏检/循环/早停/超时 |
-| R043 | M5 | Recency对照 | BATS-style | frozen split | Pareto | SHOULD | TODO | 近期偏置强基线 |
-| R044 | M5 | RxR补充 | 最佳方法 | 预固定子集 | SR/SPL/tokens | OPTIONAL | TODO | 不延误主稿 |
+| R030 | M4 | 可部署方法 | A0 + M1 | calibration约100 | SR/SPL/tokens/latency | MUST | CUT | E3同集100未证实Oracle稳定headroom，按预设退出门停止M1 |
+| R031 | M4 | 语义反事实 | Shuffled Stage | 同episode | SR/SPL | MUST | CUT | M1未启动，消融随主方法取消 |
+| R032 | M4 | safety消融 | M1 w/o safety floor | 同episode | SR/SPL/失败类型 | MUST | CUT | M1未启动，消融随主方法取消 |
+| R033 | M4 | anchor消融 | M1 w/o completed anchors | 同episode | SR/SPL | MUST | CUT | M1未启动，消融随主方法取消 |
+| R034 | M4 | 阶段保持时间 | hold={0,3,5} | calibration子集 | 抖动/延迟/SR | OPTIONAL | CUT | Oracle headroom未过门槛，不继续调度调参 |
+| R035 | M4 | A1决策 | 小进度头 | calibration | stage诊断/M1收益 | OPTIONAL | CUT | Oracle headroom未过门槛，不训练进度头 |
+| R040 | M5 | 正式主表 | 全部必需方法 | frozen val-unseen | SR/SPL/tokens/latency | MUST | CUT | 主方法未成立，不消耗算力制作正式主表 |
+| R041 | M5 | 统计置信度 | paired bootstrap | R040结果 | 95% CI | MUST | CUT | R040取消；E3已完成开发阶段paired bootstrap |
+| R042 | M5 | 失败分析 | Fixed/Oracle/M1 | R040结果 | 失败类别 | MUST | CUT | R040及M1取消 |
+| R043 | M5 | Recency对照 | BATS-style | frozen split | Pareto | SHOULD | CUT | 当前主张已止损，不追加基线 |
+| R044 | M5 | RxR补充 | 最佳方法 | 预固定子集 | SR/SPL/tokens | OPTIONAL | CUT | 当前主张已止损，不扩展数据集 |
 
 ## 当前运行记录
 
